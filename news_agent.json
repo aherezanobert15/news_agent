@@ -1,0 +1,176 @@
+{
+  "name": "news_agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "53716bce-80af-4c91-a9e8-bb92adf4e621",
+      "name": "When chat message received",
+      "webhookId": "cf2a1595-f7a8-4bfc-b47b-0d5db3026b5d"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "47d7c0ff-5050-4b43-8bef-965783aeb07e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "71a8a083-2e21-4ece-a38d-916c165f8230",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "IZFflBCiV0S8dYuF",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "92541c12-4abc-4a10-9d2f-d6c418fc7f80",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "url": "https://feeds.bbci.co.uk/news/rss.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedReadTool",
+      "typeVersion": 1.2,
+      "position": [
+        368,
+        208
+      ],
+      "id": "c3d18ff6-9349-49c7-82cf-4b3b0e3f60d0",
+      "name": "RSS Read"
+    },
+    {
+      "parameters": {
+        "url": "https://newsapi.org/v2/everything",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "Uganda"
+            },
+            {
+              "name": "apiKey",
+              "value": "39b2bcf6fd424188bf28fa3fbc1e92a6"
+            },
+            {
+              "name": "qInTitle",
+              "value": "uganda"
+            },
+            {
+              "name": "domains",
+              "value": "techcrunch.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        464,
+        304
+      ],
+      "id": "34b300b3-25c0-48bf-a890-ad938da8978f",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "047b88c6-01a1-4950-9994-210a984a5eab",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0a5c01379630559d6de5b34e293bcc4ef33a4f1760c7211de1bf4aea82a96dfc"
+  },
+  "id": "UDTLGHFukQotJ51mw4xSB",
+  "tags": []
+}
